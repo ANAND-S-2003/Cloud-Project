@@ -1,0 +1,55 @@
+# -----------------------------
+# Python cache & compiled files
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# -----------------------------
+# Virtual environments
+# -----------------------------
+.venv/
+venv/
+env/
+
+# -----------------------------
+# Environment variables (IMPORTANT)
+# -----------------------------
+.env
+
+# -----------------------------
+# Dataset (do not push large files)
+# -----------------------------
+dataset/
+
+# -----------------------------
+# Uploads / temporary files
+# -----------------------------
+uploads/
+*.wav
+*.mp3
+*.au
+*.flac
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
+# OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# VS Code / IDE
+# -----------------------------
+.vscode/
+
+# -----------------------------
+# Model files (OPTIONAL)
+# -----------------------------
+# Uncomment this ONLY if you want to retrain on Heroku
+# model.pkl

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Audio Intelligence</title>
+    <meta name="description" content="Upload audio, classify its genre with machine learning, and stream the cloud-hosted result.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Cloud Audio Classification</p>
+                <h1>Turn raw audio into an instant genre prediction.</h1>
+                <p class="subtitle">
+                    Upload a clip, let your Flask backend run MFCC-based inference, and stream the stored file from AWS S3 in one smooth workflow.
+                </p>
+                <div class="hero-tags">
+                    <span>Flask API</span>
+                    <span>Random Forest</span>
+                    <span>AWS S3 Playback</span>
+                </div>
+            </div>
+
+            <section class="workspace-card" aria-labelledby="upload-title">
+                <div class="card-accent"></div>
+                <div class="workspace-header">
+                    <p class="section-kicker">Interactive Demo</p>
+                    <h2 id="upload-title">Upload an audio file</h2>
+                    <p class="section-copy">Supported formats: WAV, MP3, OGG, FLAC, AU. The first 5 seconds are used for prediction.</p>
+                </div>
+
+                <form id="uploadForm" class="upload-form">
+                    <label for="audioFile" class="file-picker" id="dropzone">
+                        <input type="file" id="audioFile" accept=".wav,.mp3,.ogg,.flac,.au" hidden>
+                        <span class="dropzone-badge">Drag and drop supported</span>
+                        <span class="file-picker-title">Choose audio or drag it here</span>
+                        <span class="file-picker-text">Your upload will be classified and then streamed from S3.</span>
+                    </label>
+
+                    <div class="file-meta" id="fileMeta">No file selected</div>
+
+                    <button type="submit" class="primary-button" id="submitButton">
+                        <span class="button-spinner" id="buttonSpinner" aria-hidden="true"></span>
+                        <span id="buttonText">Analyze Audio</span>
+                    </button>
+                </form>
+
+                <section class="status-card" aria-live="polite">
+                    <p class="status-label">Status</p>
+                    <p class="status-message" id="statusMessage">Waiting for an audio file.</p>
+                </section>
+
+                <section class="result-card" id="resultCard">
+                    <div class="result-header">
+                        <p class="section-kicker">Prediction</p>
+                        <h3 id="genreValue">No result yet</h3>
+                    </div>
+
+                    <div class="player-panel">
+                        <audio id="audioPlayer" controls preload="none"></audio>
+                        <a id="audioLink" class="audio-link" href="#" target="_blank" rel="noreferrer">Open cloud audio</a>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
